@@ -18,6 +18,7 @@ app.add_middleware(
         "http://localhost:5173",
         "https://netrasa-rokv.vercel.app",
     ],
+    allow_origin_regex=r"https://netrasa-rokv-[a-z0-9]+-netrasa\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
