@@ -22,13 +22,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-)
-
 
 class PesanChat(BaseModel):
     tipe: str
     isi: str
-
 
 class ChatRequest(BaseModel):
     pesan: str
