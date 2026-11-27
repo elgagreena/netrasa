@@ -23,10 +23,7 @@ function StudyAssistant() {
   const chatEndRef = useRef(null)
 
   useEffect(() => {
-    localStorage.setItem(
-      'riwayatNETRASA',
-      JSON.stringify(riwayat)
-    )
+    localStorage.setItem('riwayatNETRASA', JSON.stringify(riwayat))
   }, [riwayat])
 
   useEffect(() => {
@@ -60,22 +57,21 @@ function StudyAssistant() {
     setSedangMemproses(true)
 
     try {
-      const response = await fetch(
-        '${import.meta.env.VITE_API_URL}/chat',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            pesan: pertanyaan,
-            riwayat: riwayatSebelumnya.map((item) => ({
-              tipe: item.tipe,
-              isi: item.isi,
-            })),
-          }),
-        }
-      )
+      const API_URL = import.meta.env.VITE_API_URL
+
+      const response = await fetch(`${API_URL}/chat`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          pesan: pertanyaan,
+          riwayat: riwayatSebelumnya.map((item) => ({
+            tipe: item.tipe,
+            isi: item.isi,
+          })),
+        }),
+      })
 
       const data = await response.json()
 
@@ -97,7 +93,7 @@ function StudyAssistant() {
         ...sebelumnya,
         {
           tipe: 'assistant',
-          isi: 'Maaf, Study Assistant belum dapat merespons. Pastikan backend NETRASA sedang berjalan, lalu coba lagi.',
+          isi: 'Maaf, Study Assistant belum dapat merespons. Silakan coba lagi.',
         },
       ])
     } finally {
@@ -108,9 +104,7 @@ function StudyAssistant() {
   return (
     <section className="assistant-section">
       <div className="assistant-heading">
-        <span className="eyebrow">
-          PENDAMPING BELAJAR
-        </span>
+        <span className="eyebrow">PENDAMPING BELAJAR</span>
 
         <h1>
           Belajar Lebih Mudah dengan{' '}
@@ -159,9 +153,7 @@ function StudyAssistant() {
               className={`chat-message ${item.tipe}`}
             >
               {item.tipe === 'assistant' && (
-                <div className="message-avatar">
-                  N
-                </div>
+                <div className="message-avatar">N</div>
               )}
 
               <div className="chat-content">
@@ -207,29 +199,20 @@ function StudyAssistant() {
         </div>
 
         <div className="chat-input-area">
-          <form
-            className="chat-form"
-            onSubmit={kirimPesan}
-          >
+          <form className="chat-form" onSubmit={kirimPesan}>
             <input
               type="text"
               placeholder="Tulis pertanyaanmu di sini..."
               value={pesan}
-              onChange={(event) =>
-                setPesan(event.target.value)
-              }
+              onChange={(event) => setPesan(event.target.value)}
               disabled={sedangMemproses}
             />
 
             <button
               type="submit"
-              disabled={
-                sedangMemproses || !pesan.trim()
-              }
+              disabled={sedangMemproses || !pesan.trim()}
             >
-              {sedangMemproses
-                ? 'Memproses...'
-                : 'Kirim →'}
+              {sedangMemproses ? 'Memproses...' : 'Kirim →'}
             </button>
           </form>
 
