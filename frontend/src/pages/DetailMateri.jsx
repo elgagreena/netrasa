@@ -248,6 +248,23 @@ function DetailMateri() {
           Kerjakan Latihan →
         </Link>
       </div>
+      <div className="detail-navigasi-belajar">
+  <h3>Sudah Memahami Materinya?</h3>
+  <p>
+    Lanjutkan proses belajarmu dengan mengembangkan kemampuan
+    literasi matematis atau menguji pemahaman melalui latihan.
+  </p>
+
+  <div className="detail-navigasi-actions">
+    <Link to="/literasi" className="btn-literasi">
+      Literasi Matematis
+    </Link>
+
+    <Link to="/latihan" className="btn-latihan">
+      Latihan Mandiri
+    </Link>
+  </div>
+</div>
     </section>
   )
 }
