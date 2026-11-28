@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 
 function Progres() {
   const [dataLatihan, setDataLatihan] = useState(null)
+  const [dataLatihanMandiri, setDataLatihanMandiri] = useState(null)
 
   useEffect(() => {
     try {
@@ -16,10 +17,29 @@ function Progres() {
         }
       }
     } catch (error) {
-      console.error('Gagal membaca progres:', error)
+      console.error('Gagal membaca progres literasi:', error)
       setDataLatihan(null)
     }
+
+    try {
+      const dataMandiri = localStorage.getItem(
+        'hasilLatihanMandiriNETRASA'
+      )
+
+      if (dataMandiri) {
+        const hasilMandiri = JSON.parse(dataMandiri)
+
+        if (hasilMandiri && typeof hasilMandiri === 'object') {
+          setDataLatihanMandiri(hasilMandiri)
+        }
+      }
+    } catch (error) {
+      console.error('Gagal membaca progres latihan mandiri:', error)
+      setDataLatihanMandiri(null)
+    }
   }, [])
+
+  // DATA LITERASI MATEMATIS
 
   const jawaban = Array.isArray(dataLatihan?.jawaban)
     ? dataLatihan.jawaban
@@ -35,6 +55,27 @@ function Progres() {
     100,
     Math.max(0, Math.round((totalSkor / 24) * 100))
   )
+
+  // DATA LATIHAN MANDIRI
+
+  const jumlahSoalMandiri =
+    Number(dataLatihanMandiri?.jumlahTerjawab) || 0
+
+  const jumlahBenarMandiri =
+    Number(dataLatihanMandiri?.jumlahBenar) || 0
+
+  const skorMandiri =
+    Number(dataLatihanMandiri?.skor) || 0
+
+  const totalSoalMandiri =
+    Number(dataLatihanMandiri?.totalSoal) || 12
+
+  const persentaseMandiri = Math.min(
+    100,
+    Math.max(0, skorMandiri)
+  )
+
+  // DATA MATERI
 
   const dataMateri = [
     {
@@ -127,21 +168,21 @@ function Progres() {
             ikon: '📚',
           },
           {
-            judul: 'Soal Dikerjakan',
+            judul: 'Soal Literasi',
             angka: `${jumlahSoal}/4`,
-            satuan: 'Soal latihan',
+            satuan: 'Soal dikerjakan',
             ikon: '✏️',
           },
           {
-            judul: 'Skor Latihan',
+            judul: 'Skor Literasi',
             angka: `${totalSkor}/24`,
-            satuan: 'Total skor',
+            satuan: 'Total skor literasi',
             ikon: '🏆',
           },
           {
-            judul: 'Persentase Skor',
+            judul: 'Persentase Literasi',
             angka: `${persentase}%`,
-            satuan: 'Pencapaian latihan',
+            satuan: 'Pencapaian literasi',
             ikon: '📈',
           },
         ].map((item) => (
@@ -175,15 +216,15 @@ function Progres() {
         ))}
       </div>
 
-      {/* PROGRES SKOR */}
+      {/* PROGRES LITERASI */}
 
       <section style={{ ...warnaKartu, marginBottom: '35px' }}>
         <h2 style={{ fontSize: '20px' }}>
-          Ringkasan Pencapaian
+          Ringkasan Literasi Matematis
         </h2>
 
         <p style={{ color: '#806d77', fontSize: '13px' }}>
-          Persentase hasil latihan yang telah diperoleh.
+          Persentase pencapaian hasil Literasi Matematis.
         </p>
 
         <div
@@ -272,11 +313,11 @@ function Progres() {
         </div>
       </section>
 
-      {/* HASIL LATIHAN */}
+      {/* HASIL LITERASI MATEMATIS */}
 
-      <section style={{ ...warnaKartu, marginBottom: '35px' }}>
+      <section style={{ ...warnaKartu, marginBottom: '25px' }}>
         <h2 style={{ fontSize: '22px' }}>
-          Hasil Latihan
+          Hasil Literasi Matematis
         </h2>
 
         {dataLatihan ? (
@@ -322,7 +363,97 @@ function Progres() {
           </div>
         ) : (
           <p style={{ color: '#806d77' }}>
-            Belum ada hasil latihan. Yuk, mulai kerjakan soal!
+            Belum ada hasil Literasi Matematis. Yuk, mulai kerjakan soal!
+          </p>
+        )}
+      </section>
+
+      {/* HASIL LATIHAN MANDIRI */}
+
+      <section style={{ ...warnaKartu, marginBottom: '35px' }}>
+        <h2 style={{ fontSize: '22px' }}>
+          Hasil Latihan Mandiri
+        </h2>
+
+        {dataLatihanMandiri ? (
+          <div style={{ marginTop: '20px' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+                gap: '18px',
+              }}
+            >
+              <div>
+                <small style={{ color: '#a68e9a' }}>
+                  Soal dikerjakan
+                </small>
+
+                <h2 style={{ color: '#bd6688', marginTop: '8px' }}>
+                  {jumlahSoalMandiri}/{totalSoalMandiri}
+                </h2>
+              </div>
+
+              <div>
+                <small style={{ color: '#a68e9a' }}>
+                  Jawaban benar
+                </small>
+
+                <h2 style={{ color: '#bd6688', marginTop: '8px' }}>
+                  {jumlahBenarMandiri}
+                </h2>
+              </div>
+
+              <div>
+                <small style={{ color: '#a68e9a' }}>
+                  Skor latihan
+                </small>
+
+                <h2 style={{ color: '#bd6688', marginTop: '8px' }}>
+                  {skorMandiri}/100
+                </h2>
+              </div>
+            </div>
+
+            <div
+              style={{
+                width: '100%',
+                height: '13px',
+                background: '#f8e6ee',
+                borderRadius: '20px',
+                overflow: 'hidden',
+                marginTop: '22px',
+              }}
+            >
+              <div
+                style={{
+                  width: `${persentaseMandiri}%`,
+                  height: '100%',
+                  background: 'linear-gradient(90deg, #c76d91, #e5a1bb)',
+                  borderRadius: '20px',
+                  transition: 'width 0.5s ease',
+                }}
+              />
+            </div>
+
+            <p
+              style={{
+                color: '#bd6688',
+                fontWeight: '800',
+                textAlign: 'right',
+                fontSize: '13px',
+              }}
+            >
+              {persentaseMandiri}% tercapai
+            </p>
+
+            <p style={{ color: '#806d77', fontSize: '13px' }}>
+              Tanggal pengerjaan: {dataLatihanMandiri.tanggal || '-'}
+            </p>
+          </div>
+        ) : (
+          <p style={{ color: '#806d77' }}>
+            Belum ada progres latihan mandiri. Yuk, mulai kerjakan soal!
           </p>
         )}
       </section>
@@ -340,8 +471,12 @@ function Progres() {
           Pelajari Materi →
         </Link>
 
+        <Link to="/literasi" style={tombolStyle}>
+          Kerjakan Literasi →
+        </Link>
+
         <Link to="/latihan" style={tombolStyle}>
-          Kerjakan Latihan →
+          Latihan Mandiri →
         </Link>
       </div>
     </main>

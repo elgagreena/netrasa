@@ -1,757 +1,735 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const daftarSoal = [
   {
-    indikator: 'Mathematical Reasoning',
-    soal: 'Toko A menjual beras dengan berat bruto 5 kg dan tara 0,2 kg. Toko B menjual beras dengan berat bruto 5,2 kg dan tara 0,5 kg. Jika harga kedua kemasan sama, kemasan dari toko mana yang sebaiknya dipilih agar memperoleh beras lebih banyak? Jelaskan alasan matematisnya.',
-    petunjuk: 'Bandingkan berat netto kedua kemasan.',
+    id: 1,
+    kategori: 'Bruto',
+    tingkat: 'Dasar',
+    pertanyaan: 'Sebuah karung beras memiliki berat netto 10 kg dan tara 0,5 kg. Berapakah berat brutonya?',
+    opsi: ['9,5 kg', '10 kg', '10,5 kg', '11 kg'],
+    jawaban: 2,
+    pembahasan: 'Bruto = Netto + Tara = 10 + 0,5 = 10,5 kg.',
   },
   {
-    indikator: 'Formulating Situations Mathematically',
-    soal: 'Ibu membeli gula dengan berat bersih (netto) 8 kg. Kemasan karung yang digunakan memiliki berat (tara) 0,25 kg. Buatlah model matematika untuk menentukan berat seluruh gula beserta karung (bruto), kemudian hitung hasilnya.',
-    petunjuk: 'Identifikasi informasi yang diketahui dan gunakan hubungan bruto, netto, dan tara.',
+    id: 2,
+    kategori: 'Bruto',
+    tingkat: 'Menengah',
+    pertanyaan: 'Sebuah kotak berisi barang dengan netto 2.400 gram. Jika tara kemasannya 100 gram, berapa bruto kotak tersebut dalam kilogram?',
+    opsi: ['2,3 kg', '2,4 kg', '2,5 kg', '2,6 kg'],
+    jawaban: 2,
+    pembahasan: 'Bruto = 2.400 + 100 = 2.500 gram = 2,5 kg.',
   },
   {
-    indikator: 'Employing Mathematical Concepts, Facts, and Procedures',
-    soal: 'Sebuah peti berisi buah memiliki berat bruto 25 kg. Setelah buah dikeluarkan, berat peti kosong adalah 1,5 kg. Tentukan berat tara dan persentase tara terhadap bruto. Tunjukkan langkah perhitunganmu.',
-    petunjuk: 'Hitung netto terlebih dahulu, kemudian gunakan rumus persentase tara.',
+    id: 3,
+    kategori: 'Bruto',
+    tingkat: 'Tantangan',
+    pertanyaan: 'Lima kemasan memiliki netto masing-masing 2 kg. Setiap kemasan memiliki tara 0,1 kg. Berapa total bruto kelima kemasan?',
+    opsi: ['10 kg', '10,1 kg', '10,5 kg', '11 kg'],
+    jawaban: 2,
+    pembahasan: 'Bruto satu kemasan = 2 + 0,1 = 2,1 kg. Total bruto = 5 × 2,1 = 10,5 kg.',
   },
   {
-    indikator: 'Interpreting, Applying, and Evaluating Mathematical Outcomes',
-    soal: 'Raka membeli satu kaleng biskuit dengan berat bruto 1,2 kg. Berat kaleng kosong adalah 0,2 kg. Raka menghitung berat netto dengan menjumlahkan bruto dan tara sehingga memperoleh 1,4 kg. Apakah perhitungan Raka benar? Periksa kembali hasilnya, tentukan berat netto yang tepat, dan jelaskan alasanmu.',
-    petunjuk: 'Ingat bahwa netto adalah berat isi tanpa kemasan.',
+    id: 4,
+    kategori: 'Tara',
+    tingkat: 'Dasar',
+    pertanyaan: 'Sebuah kaleng memiliki bruto 1,5 kg dan netto 1,3 kg. Berapa berat taranya?',
+    opsi: ['0,1 kg', '0,2 kg', '0,3 kg', '0,4 kg'],
+    jawaban: 1,
+    pembahasan: 'Tara = Bruto − Netto = 1,5 − 1,3 = 0,2 kg.',
+  },
+  {
+    id: 5,
+    kategori: 'Tara',
+    tingkat: 'Menengah',
+    pertanyaan: 'Sebuah kemasan memiliki bruto 4 kg. Jika persentase tara terhadap bruto adalah 5%, berapa berat tara?',
+    opsi: ['0,1 kg', '0,2 kg', '0,3 kg', '0,4 kg'],
+    jawaban: 1,
+    pembahasan: 'Tara = 5% × 4 = 0,05 × 4 = 0,2 kg.',
+  },
+  {
+    id: 6,
+    kategori: 'Tara',
+    tingkat: 'Tantangan',
+    pertanyaan: 'Sebuah peti memiliki bruto 20 kg dan netto 18,5 kg. Berapa persentase tara terhadap bruto?',
+    opsi: ['5%', '7,5%', '10%', '12,5%'],
+    jawaban: 1,
+    pembahasan: 'Tara = 20 − 18,5 = 1,5 kg. Persentase tara = (1,5 / 20) × 100% = 7,5%.',
+  },
+  {
+    id: 7,
+    kategori: 'Netto',
+    tingkat: 'Dasar',
+    pertanyaan: 'Sebuah bungkus tepung memiliki bruto 2 kg dan tara 0,15 kg. Berapa berat nettonya?',
+    opsi: ['1,75 kg', '1,80 kg', '1,85 kg', '2,15 kg'],
+    jawaban: 2,
+    pembahasan: 'Netto = Bruto − Tara = 2 − 0,15 = 1,85 kg.',
+  },
+  {
+    id: 8,
+    kategori: 'Netto',
+    tingkat: 'Menengah',
+    pertanyaan: 'Sebuah kardus memiliki bruto 3.500 gram. Berat kardus kosong adalah 250 gram. Berapa netto barang di dalamnya?',
+    opsi: ['3.000 gram', '3.150 gram', '3.250 gram', '3.750 gram'],
+    jawaban: 2,
+    pembahasan: 'Netto = 3.500 − 250 = 3.250 gram.',
+  },
+  {
+    id: 9,
+    kategori: 'Netto',
+    tingkat: 'Tantangan',
+    pertanyaan: 'Sebuah produk memiliki bruto 8 kg. Tara sebesar 12,5% dari bruto. Berapa berat netto produk tersebut?',
+    opsi: ['6 kg', '7 kg', '7,5 kg', '8 kg'],
+    jawaban: 1,
+    pembahasan: 'Tara = 12,5% × 8 = 1 kg. Netto = 8 − 1 = 7 kg.',
+  },
+  {
+    id: 10,
+    kategori: 'Campuran',
+    tingkat: 'Dasar',
+    pertanyaan: 'Kemasan A memiliki bruto 5 kg dan tara 0,2 kg. Kemasan B memiliki bruto 5 kg dan tara 0,4 kg. Kemasan mana yang memiliki isi lebih banyak?',
+    opsi: ['Kemasan A', 'Kemasan B', 'Keduanya sama', 'Tidak dapat ditentukan'],
+    jawaban: 0,
+    pembahasan: 'Netto A = 5 − 0,2 = 4,8 kg. Netto B = 5 − 0,4 = 4,6 kg. Jadi, kemasan A memiliki isi lebih banyak.',
+  },
+  {
+    id: 11,
+    kategori: 'Campuran',
+    tingkat: 'Menengah',
+    pertanyaan: 'Sebuah toko menerima 10 kotak dengan bruto masing-masing 2,5 kg. Jika setiap kotak memiliki tara 0,2 kg, berapa total netto seluruh barang?',
+    opsi: ['20 kg', '21 kg', '23 kg', '25 kg'],
+    jawaban: 2,
+    pembahasan: 'Netto satu kotak = 2,5 − 0,2 = 2,3 kg. Total netto = 10 × 2,3 = 23 kg.',
+  },
+  {
+    id: 12,
+    kategori: 'Campuran',
+    tingkat: 'Tantangan',
+    pertanyaan: 'Sebuah produk memiliki bruto 12 kg. Tara sebesar 5% dari bruto. Jika produk tersebut dibagi sama rata ke dalam 3 bagian tanpa kemasan, berapa netto setiap bagian?',
+    opsi: ['3,6 kg', '3,7 kg', '3,8 kg', '4 kg'],
+    jawaban: 2,
+    pembahasan: 'Tara = 5% × 12 = 0,6 kg. Netto = 12 − 0,6 = 11,4 kg. Setiap bagian = 11,4 ÷ 3 = 3,8 kg.',
   },
 ]
 
+const kategori = ['Semua', 'Bruto', 'Tara', 'Netto', 'Campuran']
+const tingkat = ['Semua', 'Dasar', 'Menengah', 'Tantangan']
+
 function Latihan() {
-  const [jawaban, setJawaban] = useState(['', '', '', ''])
-  const [hasil, setHasil] = useState(null)
-  const [sedangMenilai, setSedangMenilai] = useState(false)
+  const [pilihan, setPilihan] = useState({})
+  const [kategoriAktif, setKategoriAktif] = useState('Semua')
+  const [tingkatAktif, setTingkatAktif] = useState('Semua')
 
   useEffect(() => {
     try {
-      const tersimpan = localStorage.getItem('hasilLatihanNETRASA')
+      const tersimpan = localStorage.getItem('hasilLatihanMandiriNETRASA')
 
-      if (!tersimpan) return
+      if (tersimpan) {
+        const data = JSON.parse(tersimpan)
 
-      const data = JSON.parse(tersimpan)
-
-      if (
-        Array.isArray(data.jawaban) &&
-        data.jawaban.length === 4
-      ) {
-        setJawaban(data.jawaban)
-      }
-
-      const hasilValid =
-        Array.isArray(data.hasil) &&
-        data.hasil.length === 4 &&
-        data.hasil.every(
-          (item) =>
-            Array.isArray(item.nilaiTahap) &&
-            Array.isArray(item.bobot) &&
-            Array.isArray(item.alasanTahap)
-        )
-
-      if (hasilValid) {
-        setHasil(data.hasil)
-      } else {
-        localStorage.removeItem('hasilLatihanNETRASA')
+        if (data && typeof data.pilihan === 'object' && !Array.isArray(data.pilihan)) {
+          setPilihan(data.pilihan)
+        }
       }
     } catch (error) {
-      console.error('Gagal membaca data latihan:', error)
-      localStorage.removeItem('hasilLatihanNETRASA')
+      console.error('Gagal membaca progres latihan:', error)
     }
   }, [])
 
-  const ubahJawaban = (index, nilai) => {
-    const jawabanBaru = [...jawaban]
-    jawabanBaru[index] = nilai
+  const soalDitampilkan = useMemo(() => {
+    return daftarSoal.filter((soal) => {
+      const cocokKategori =
+        kategoriAktif === 'Semua' || soal.kategori === kategoriAktif
 
-    setJawaban(jawabanBaru)
-    setHasil(null)
+      const cocokTingkat =
+        tingkatAktif === 'Semua' || soal.tingkat === tingkatAktif
 
-    localStorage.removeItem('hasilLatihanNETRASA')
+      return cocokKategori && cocokTingkat
+    })
+  }, [kategoriAktif, tingkatAktif])
+
+  const jumlahTerjawab = Object.keys(pilihan).length
+
+  const jumlahBenar = daftarSoal.filter(
+    (soal) => pilihan[soal.id] === soal.jawaban
+  ).length
+
+  const skor = Math.round((jumlahBenar / daftarSoal.length) * 100)
+
+  const simpanPilihan = (id, index) => {
+  if (pilihan[id] !== undefined) return
+
+  const pilihanBaru = {
+    ...pilihan,
+    [id]: index,
   }
 
-  const periksaJawaban = async () => {
-    if (jawaban.some((item) => !item.trim())) {
-      alert('Lengkapi semua jawaban terlebih dahulu.')
-      return
-    }
+  const jumlahTerjawabBaru = Object.keys(pilihanBaru).length
 
-    setSedangMenilai(true)
+  const jumlahBenarBaru = daftarSoal.filter(
+    (soal) => pilihanBaru[soal.id] === soal.jawaban
+  ).length
 
-    try {
-      const pemeriksaan = []
+  const skorBaru = Math.round(
+    (jumlahBenarBaru / daftarSoal.length) * 100
+  )
 
-      for (let index = 0; index < daftarSoal.length; index++) {
-        const soal = daftarSoal[index]
+  setPilihan(pilihanBaru)
 
-        const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/nilai`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              indikator: soal.indikator,
-              jawaban: jawaban[index],
-            }),
-          }
-        )
+  localStorage.setItem(
+    'hasilLatihanMandiriNETRASA',
+    JSON.stringify({
+      pilihan: pilihanBaru,
+      jumlahTerjawab: jumlahTerjawabBaru,
+      jumlahBenar: jumlahBenarBaru,
+      skor: skorBaru,
+      totalSoal: daftarSoal.length,
+      tanggal: new Date().toLocaleString('id-ID'),
+    })
+  )
+}
 
-        if (!response.ok) {
-          throw new Error('Penilaian gagal dilakukan.')
-        }
+  const ulangiLatihan = () => {
+    const konfirmasi = window.confirm(
+      'Apakah kamu yakin ingin mengulang seluruh latihan? Progres sebelumnya akan dihapus.'
+    )
 
-        const data = await response.json()
+    if (!konfirmasi) return
 
-        pemeriksaan.push({
-          skor: data.total_skor,
-          skorMaksimal: data.skor_maksimal,
-          nilaiTahap: data.nilai_tahap,
-          bobot: data.bobot,
-          alasanTahap: data.alasan_tahap,
-          umpanBalik: data.umpan_balik,
-        })
-      }
-
-      const dataHasil = {
-        jawaban,
-        hasil: pemeriksaan,
-        totalSkor: pemeriksaan.reduce(
-          (total, item) => total + item.skor,
-          0
-        ),
-        tanggal: new Date().toLocaleString('id-ID'),
-      }
-
-      setHasil(pemeriksaan)
-
-      localStorage.setItem(
-        'hasilLatihanNETRASA',
-        JSON.stringify(dataHasil)
-      )
-    } catch (error) {
-      console.error('Kesalahan penilaian:', error)
-
-      alert(
-        'Penilaian gagal. Pastikan backend NETRASA sedang berjalan.'
-      )
-    } finally {
-      setSedangMenilai(false)
-    }
+    setPilihan({})
+    localStorage.removeItem('hasilLatihanMandiriNETRASA')
   }
-
-  const totalSkor = hasil
-    ? hasil.reduce((total, item) => total + item.skor, 0)
-    : 0
-
-  const totalMaksimal = hasil
-    ? hasil.reduce((total, item) => total + item.skorMaksimal, 0)
-    : 24
-
-  const persentase = totalMaksimal > 0
-    ? Math.round((totalSkor / totalMaksimal) * 100)
-    : 0
 
   return (
-    <main className="latihan-page">
+    <main className="mandiri-page">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-        .latihan-page {
-          max-width: 1000px;
-          margin: 0 auto;
-          padding: 48px 24px 70px;
-          font-family: 'DM Sans', sans-serif;
+        .mandiri-page {
+          max-width: 1050px;
+          margin: auto;
+          padding: 45px 24px 75px;
           color: #493b47;
+          font-family: 'DM Sans', sans-serif;
         }
 
-        .latihan-page * {
+        .mandiri-page * {
           box-sizing: border-box;
         }
 
-        .latihan-header {
+        .mandiri-header {
           text-align: center;
-          margin-bottom: 38px;
+          margin-bottom: 35px;
         }
 
-        .latihan-label {
+        .mandiri-label {
           display: inline-block;
-          padding: 8px 16px;
-          border-radius: 30px;
           background: #fce8f1;
           color: #c45b88;
-          font-size: 12px;
+          padding: 8px 16px;
+          border-radius: 30px;
+          font-size: 11px;
           font-weight: 700;
-          letter-spacing: 1.5px;
-          margin-bottom: 16px;
+          letter-spacing: 1.4px;
+          margin-bottom: 15px;
         }
 
-        .latihan-header h1 {
-          font-family: 'Plus Jakarta Sans', sans-serif;
+        .mandiri-header h1 {
           font-size: clamp(27px, 4vw, 38px);
-          font-weight: 800;
           color: #633d55;
           margin: 0 0 12px;
-          line-height: 1.3;
+          font-weight: 800;
         }
 
-        .latihan-header p {
-          max-width: 600px;
-          margin: auto;
+        .mandiri-header p {
           color: #897987;
-          font-size: 15px;
-          line-height: 1.8;
-        }
-
-        .latihan-info {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 12px;
-          flex-wrap: wrap;
-          padding: 17px 20px;
-          background: #fff3f8;
-          border: 1px solid #f5dce8;
-          border-radius: 15px;
-          margin-bottom: 25px;
-          font-size: 13px;
-          color: #96627c;
-        }
-
-        .latihan-info strong {
-          color: #b34f7d;
-        }
-
-        .soal-card {
-          background: #ffffff;
-          border: 1px solid #f0e4eb;
-          border-radius: 20px;
-          padding: 26px;
-          margin-bottom: 22px;
-          box-shadow: 0 5px 20px rgba(111, 66, 91, 0.045);
-          transition: 0.2s ease;
-        }
-
-        .soal-card:focus-within {
-          border-color: #e8a8c4;
-          box-shadow: 0 7px 24px rgba(196, 91, 136, 0.09);
-        }
-
-        .soal-top {
-          display: flex;
-          align-items: flex-start;
-          gap: 15px;
-          margin-bottom: 20px;
-        }
-
-        .soal-number {
-          min-width: 43px;
-          height: 43px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          border-radius: 13px;
-          background: #f9e4ee;
-          color: #b94f7d;
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 18px;
-          font-weight: 800;
-        }
-
-        .soal-heading {
-          flex: 1;
-        }
-
-        .soal-heading h2 {
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 19px;
-          color: #634458;
-          margin: 0 0 7px;
-          font-weight: 800;
-        }
-
-        .soal-indikator {
-          display: inline-block;
-          padding: 5px 10px;
-          background: #faf1f6;
-          color: #a36d87;
-          border-radius: 7px;
-          font-size: 11px;
-          font-weight: 600;
-          line-height: 1.5;
-        }
-
-        .soal-text {
-          font-size: 15px;
-          line-height: 1.85;
-          color: #5f5360;
-          margin: 0 0 19px;
-        }
-
-        .jawaban-label {
-          display: block;
-          font-size: 13px;
-          font-weight: 700;
-          color: #704c63;
-          margin-bottom: 9px;
-        }
-
-        .jawaban-input {
-          width: 100%;
-          min-height: 145px;
-          padding: 16px;
-          border: 1px solid #eadde5;
-          border-radius: 13px;
-          background: #fffafd;
-          color: #51434e;
-          font-family: 'DM Sans', sans-serif;
           font-size: 14px;
           line-height: 1.8;
-          resize: vertical;
-          outline: none;
+          max-width: 620px;
+          margin: auto;
+        }
+
+        .mandiri-ringkasan {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 15px;
+          margin-bottom: 28px;
+        }
+
+        .mandiri-stat {
+          padding: 20px;
+          border: 1px solid #f0dce7;
+          background: white;
+          border-radius: 16px;
+          text-align: center;
+        }
+
+        .mandiri-stat span {
+          display: block;
+          color: #987b8d;
+          font-size: 12px;
+          margin-bottom: 8px;
+        }
+
+        .mandiri-stat strong {
+          color: #ad5480;
+          font-size: 25px;
+          font-weight: 800;
+        }
+
+        .mandiri-filter {
+          background: #fff4f8;
+          border: 1px solid #f3dce7;
+          padding: 22px;
+          border-radius: 17px;
+          margin-bottom: 25px;
+        }
+
+        .mandiri-filter h3 {
+          color: #70445d;
+          font-size: 14px;
+          margin: 0 0 12px;
+        }
+
+        .mandiri-filter-group {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px;
+          margin-bottom: 19px;
+        }
+
+        .mandiri-filter-group:last-child {
+          margin-bottom: 0;
+        }
+
+        .mandiri-chip {
+          border: 1px solid #ebd4e0;
+          background: white;
+          color: #946b82;
+          padding: 9px 16px;
+          border-radius: 25px;
+          cursor: pointer;
+          font-size: 12px;
+          font-weight: 600;
           transition: 0.2s;
         }
 
-        .jawaban-input:focus {
-          border-color: #d98bad;
-          background: #ffffff;
-          box-shadow: 0 0 0 3px rgba(217, 139, 173, 0.13);
+        .mandiri-chip.active {
+          background: #bd648f;
+          border-color: #bd648f;
+          color: white;
         }
 
-        .jawaban-input::placeholder {
-          color: #b7a8b2;
-        }
-
-        .petunjuk-box {
-          margin-top: 13px;
-          padding: 12px 15px;
-          background: #fff8eb;
-          border-radius: 10px;
-          color: #9a7b48;
-          font-size: 12px;
-          line-height: 1.7;
-        }
-
-        .petunjuk-box strong {
-          color: #98713b;
-        }
-
-        .hasil-card {
-          margin-top: 23px;
-          padding: 21px;
+        .mandiri-progress {
+          background: #fff;
+          border: 1px solid #f0dce7;
+          padding: 18px 20px;
           border-radius: 15px;
-          background: #fff5f9;
-          border: 1px solid #f3dce7;
+          margin-bottom: 25px;
         }
 
-        .hasil-card-top {
+        .mandiri-progress-top {
           display: flex;
           justify-content: space-between;
-          align-items: center;
-          gap: 15px;
-          flex-wrap: wrap;
-          margin-bottom: 14px;
+          gap: 10px;
+          font-size: 12px;
+          color: #886b7e;
+          margin-bottom: 10px;
         }
 
-        .hasil-card-top h3 {
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          color: #70445d;
-          font-size: 16px;
-          margin: 0;
-          font-weight: 800;
-        }
-
-        .skor-badge {
-          padding: 8px 13px;
-          border-radius: 9px;
-          background: #f3d8e6;
-          color: #a74875;
-          font-size: 14px;
-          font-weight: 800;
-        }
-
-        .skor-progress {
-          width: 100%;
-          height: 8px;
-          background: #f0dce6;
+        .mandiri-progress-track {
+          height: 9px;
+          background: #f4e3ec;
           border-radius: 20px;
           overflow: hidden;
-          margin-bottom: 17px;
         }
 
-        .skor-progress-fill {
+        .mandiri-progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #d77da4, #b85d8b);
-          border-radius: 20px;
-          transition: width 0.4s ease;
+          background: linear-gradient(90deg, #dc91b2, #b85d8b);
+          transition: width 0.3s;
         }
 
-        .detail-tahap {
-          border-top: 1px solid #efd9e4;
-          padding-top: 13px;
+        .mandiri-soal {
+          background: white;
+          border: 1px solid #f0e4eb;
+          border-radius: 18px;
+          padding: 25px;
+          margin-bottom: 20px;
+          box-shadow: 0 5px 20px rgba(111, 66, 91, 0.04);
         }
 
-        .detail-tahap summary {
-          cursor: pointer;
-          color: #a14e77;
-          font-size: 13px;
-          font-weight: 700;
-          list-style: none;
+        .mandiri-soal-top {
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 10px;
+          flex-wrap: wrap;
+          margin-bottom: 17px;
         }
 
-        .detail-tahap summary::-webkit-details-marker {
-          display: none;
-        }
-
-        .detail-tahap summary::after {
-          content: '+';
-          font-size: 20px;
-          font-weight: 500;
-        }
-
-        .detail-tahap[open] summary::after {
-          content: '−';
-        }
-
-        .tahap-list {
-          display: grid;
-          gap: 9px;
-          margin-top: 15px;
-        }
-
-        .tahap-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          gap: 12px;
-          padding: 13px;
-          background: #ffffff;
-          border: 1px solid #f0e4eb;
-          border-radius: 10px;
-        }
-
-        .tahap-content {
-          flex: 1;
-        }
-
-        .tahap-content strong {
-          display: block;
-          color: #765269;
-          font-size: 12px;
-          margin-bottom: 5px;
-        }
-
-        .tahap-content p {
-          color: #887987;
-          font-size: 12px;
-          line-height: 1.7;
-          margin: 0;
-        }
-
-        .tahap-nilai {
-          white-space: nowrap;
-          color: #b34f7d;
-          font-size: 12px;
+        .mandiri-nomor {
+          color: #b45b85;
+          font-size: 13px;
           font-weight: 800;
         }
 
-        .umpan-balik {
-          margin-top: 14px;
+        .mandiri-tags {
+          display: flex;
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+
+        .mandiri-tag {
+          background: #faf0f5;
+          color: #a36d87;
+          padding: 6px 10px;
+          border-radius: 8px;
+          font-size: 10px;
+          font-weight: 700;
+        }
+
+        .mandiri-soal h2 {
+          font-size: 16px;
+          line-height: 1.8;
+          color: #5f4758;
+          margin: 0 0 19px;
+        }
+
+        .mandiri-opsi {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 11px;
+        }
+
+        .mandiri-opsi button {
+          text-align: left;
           padding: 14px;
-          background: #ffffff;
-          border-radius: 10px;
-          color: #796373;
+          border: 1px solid #eadde5;
+          border-radius: 12px;
+          background: #fffafd;
+          color: #695765;
+          cursor: pointer;
+          font-size: 13px;
+          line-height: 1.6;
+          transition: 0.2s;
+        }
+
+        .mandiri-opsi button:hover:not(:disabled) {
+          border-color: #d98bad;
+          background: #fff3f8;
+        }
+
+        .mandiri-opsi button:disabled {
+          cursor: default;
+          opacity: 1;
+        }
+
+        .mandiri-opsi button.benar {
+          border-color: #72b99b;
+          background: #edf9f2;
+          color: #347b5a;
+        }
+
+        .mandiri-opsi button.salah {
+          border-color: #e5a0a0;
+          background: #fff0f0;
+          color: #ae5555;
+        }
+
+        .mandiri-feedback {
+          margin-top: 17px;
+          padding: 15px;
+          border-radius: 12px;
           font-size: 13px;
           line-height: 1.8;
         }
 
-        .umpan-balik strong {
+        .mandiri-feedback.benar {
+          background: #edf9f2;
+          color: #39795b;
+        }
+
+        .mandiri-feedback.salah {
+          background: #fff3f1;
+          color: #9d5c52;
+        }
+
+        .mandiri-feedback strong {
           display: block;
-          color: #a14e77;
-          margin-bottom: 4px;
+          margin-bottom: 5px;
         }
 
-        .latihan-submit {
-          display: flex;
-          justify-content: center;
-          margin: 35px 0;
-        }
-
-        .periksa-button {
-          border: none;
-          border-radius: 13px;
-          padding: 16px 32px;
-          background: linear-gradient(135deg, #cf78a0, #ae5785);
-          color: #ffffff;
-          font-family: 'Plus Jakarta Sans', sans-serif;
+        .mandiri-kosong {
+          padding: 35px 20px;
+          background: white;
+          border: 1px dashed #e5c8d7;
+          border-radius: 16px;
+          text-align: center;
+          color: #96778a;
           font-size: 14px;
-          font-weight: 700;
-          cursor: pointer;
-          box-shadow: 0 6px 16px rgba(174, 87, 133, 0.2);
-          transition: 0.2s;
         }
 
-        .periksa-button:hover:not(:disabled) {
-          transform: translateY(-2px);
-          box-shadow: 0 9px 20px rgba(174, 87, 133, 0.27);
-        }
-
-        .periksa-button:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-
-        .rekap-card {
-          padding: 30px;
-          border-radius: 20px;
+        .mandiri-hasil {
+          margin-top: 30px;
+          padding: 27px;
           background: linear-gradient(135deg, #fff0f6, #fce5ef);
           border: 1px solid #f0d3e1;
+          border-radius: 18px;
           text-align: center;
-          margin: 30px 0;
         }
 
-        .rekap-card span {
+        .mandiri-hasil span {
+          font-size: 11px;
           color: #a45c7e;
-          font-size: 12px;
           font-weight: 700;
-          letter-spacing: 1.5px;
+          letter-spacing: 1.3px;
         }
 
-        .rekap-card h2 {
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 45px;
-          font-weight: 800;
+        .mandiri-hasil h2 {
           color: #a94e7b;
-          margin: 12px 0 5px;
+          font-size: 42px;
+          margin: 10px 0;
         }
 
-        .rekap-card p {
+        .mandiri-hasil p {
           color: #896a7c;
           font-size: 13px;
+          line-height: 1.8;
           margin: 0;
-          line-height: 1.7;
         }
 
-        .rekap-progress {
-          max-width: 350px;
-          height: 9px;
-          background: #efd4e1;
-          border-radius: 20px;
-          overflow: hidden;
-          margin: 20px auto 0;
+        .mandiri-actions {
+          display: flex;
+          justify-content: center;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-top: 25px;
         }
 
-        .rekap-progress div {
-          height: 100%;
+        .mandiri-reset {
+          border: none;
           background: #bd648f;
-          border-radius: 20px;
+          color: white;
+          padding: 13px 21px;
+          border-radius: 11px;
+          cursor: pointer;
+          font-size: 13px;
+          font-weight: 700;
         }
 
-        .latihan-footer {
+        .mandiri-reset:hover {
+          background: #a94e7b;
+        }
+
+        .mandiri-footer {
           text-align: center;
           margin-top: 35px;
         }
 
-        .latihan-footer a {
+        .mandiri-footer a {
           color: #b15a83;
+          text-decoration: none;
           font-size: 13px;
           font-weight: 700;
-          text-decoration: none;
-        }
-
-        .latihan-footer a:hover {
-          color: #813c61;
         }
 
         @media (max-width: 600px) {
-          .latihan-page {
+          .mandiri-page {
             padding: 30px 15px 50px;
           }
 
-          .soal-card {
+          .mandiri-ringkasan {
+            gap: 8px;
+          }
+
+          .mandiri-stat {
+            padding: 15px 8px;
+          }
+
+          .mandiri-stat strong {
+            font-size: 21px;
+          }
+
+          .mandiri-soal {
             padding: 19px;
           }
 
-          .soal-heading h2 {
-            font-size: 17px;
-          }
-
-          .latihan-info {
-            align-items: flex-start;
-            flex-direction: column;
-          }
-
-          .rekap-card {
-            padding: 24px 15px;
-          }
-
-          .tahap-item {
-            flex-direction: column;
+          .mandiri-opsi {
+            grid-template-columns: 1fr;
           }
         }
       `}</style>
 
-      <header className="latihan-header">
-        <span className="latihan-label">
-          NETRASA LEARNING EXPERIENCE
+      <header className="mandiri-header">
+        <span className="mandiri-label">
+          NETRASA PRACTICE CENTER
         </span>
 
-        <h1>Latihan Literasi Matematis</h1>
+        <h1>Latihan Mandiri</h1>
 
         <p>
-          Saatnya menguji pemahamanmu! Kerjakan setiap soal
-          dengan teliti dan tunjukkan proses berpikirmu.
+          Perkuat pemahamanmu tentang bruto, tara, dan netto
+          melalui berbagai soal dengan tingkat kesulitan berbeda.
         </p>
       </header>
 
-      <div className="latihan-info">
-        <span>📝 <strong>4 Soal</strong> Literasi Matematis</span>
-        <span>⭐ Skor Maksimal: <strong>24 Poin</strong></span>
-        <span>💡 Tuliskan langkah penyelesaianmu</span>
-      </div>
+      <section className="mandiri-ringkasan">
+        <div className="mandiri-stat">
+          <span>Jumlah Soal</span>
+          <strong>{daftarSoal.length}</strong>
+        </div>
 
-      {daftarSoal.map((soal, index) => {
-        const dataHasil = hasil?.[index]
+        <div className="mandiri-stat">
+          <span>Sudah Dijawab</span>
+          <strong>{jumlahTerjawab}</strong>
+        </div>
 
-        const persentaseSoal = dataHasil?.skorMaksimal
-          ? (dataHasil.skor / dataHasil.skorMaksimal) * 100
-          : 0
+        <div className="mandiri-stat">
+          <span>Jawaban Benar</span>
+          <strong>{jumlahBenar}</strong>
+        </div>
+      </section>
 
-        return (
-          <article className="soal-card" key={index}>
-            <div className="soal-top">
-              <div className="soal-number">
-                {String(index + 1).padStart(2, '0')}
-              </div>
+      <section className="mandiri-filter">
+        <h3>Pilih Kategori Materi</h3>
 
-              <div className="soal-heading">
-                <h2>Soal {index + 1}</h2>
+        <div className="mandiri-filter-group">
+          {kategori.map((item) => (
+            <button
+              key={item}
+              className={`mandiri-chip ${kategoriAktif === item ? 'active' : ''}`}
+              onClick={() => setKategoriAktif(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
 
-                <span className="soal-indikator">
-                  {soal.indikator}
+        <h3>Pilih Tingkat Kesulitan</h3>
+
+        <div className="mandiri-filter-group">
+          {tingkat.map((item) => (
+            <button
+              key={item}
+              className={`mandiri-chip ${tingkatAktif === item ? 'active' : ''}`}
+              onClick={() => setTingkatAktif(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="mandiri-progress">
+        <div className="mandiri-progress-top">
+          <strong>Progres Pengerjaan</strong>
+          <span>{jumlahTerjawab}/{daftarSoal.length} soal</span>
+        </div>
+
+        <div className="mandiri-progress-track">
+          <div
+            className="mandiri-progress-fill"
+            style={{
+              width: `${(jumlahTerjawab / daftarSoal.length) * 100}%`,
+            }}
+          />
+        </div>
+      </section>
+
+      {soalDitampilkan.length > 0 ? (
+        soalDitampilkan.map((soal) => {
+          const sudahDijawab = pilihan[soal.id] !== undefined
+          const benar = pilihan[soal.id] === soal.jawaban
+
+          return (
+            <article className="mandiri-soal" key={soal.id}>
+              <div className="mandiri-soal-top">
+                <span className="mandiri-nomor">
+                  SOAL {soal.id}
                 </span>
-              </div>
-            </div>
 
-            <p className="soal-text">
-              {soal.soal}
-            </p>
+                <div className="mandiri-tags">
+                  <span className="mandiri-tag">
+                    {soal.kategori}
+                  </span>
 
-            <label className="jawaban-label">
-              Jawaban dan langkah penyelesaian
-            </label>
-
-            <textarea
-              className="jawaban-input"
-              value={jawaban[index]}
-              onChange={(event) =>
-                ubahJawaban(index, event.target.value)
-              }
-              placeholder="Tuliskan informasi yang diketahui, rumus, proses perhitungan, dan kesimpulan..."
-            />
-
-            <div className="petunjuk-box">
-              <strong>💡 Petunjuk:</strong> {soal.petunjuk}
-            </div>
-
-            {dataHasil && (
-              <div className="hasil-card">
-                <div className="hasil-card-top">
-                  <h3>Hasil Penilaian</h3>
-
-                  <span className="skor-badge">
-                    {dataHasil.skor}/{dataHasil.skorMaksimal} Poin
+                  <span className="mandiri-tag">
+                    {soal.tingkat}
                   </span>
                 </div>
-
-                <div className="skor-progress">
-                  <div
-                    className="skor-progress-fill"
-                    style={{ width: `${persentaseSoal}%` }}
-                  />
-                </div>
-
-                <details className="detail-tahap">
-                  <summary>
-                    Lihat rincian penilaian setiap tahap
-                  </summary>
-
-                  <div className="tahap-list">
-                    {dataHasil.nilaiTahap.map((nilai, tahap) => (
-                      <div className="tahap-item" key={tahap}>
-                        <div className="tahap-content">
-                          <strong>Tahap {tahap + 1}</strong>
-
-                          <p>
-                            {dataHasil.alasanTahap[tahap]}
-                          </p>
-                        </div>
-
-                        <span className="tahap-nilai">
-                          {nilai}/{dataHasil.bobot[tahap]}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </details>
-
-                <div className="umpan-balik">
-                  <strong>💬 Umpan Balik</strong>
-                  {dataHasil.umpanBalik}
-                </div>
               </div>
-            )}
-          </article>
-        )
-      })}
 
-      <div className="latihan-submit">
-        <button
-          className="periksa-button"
-          onClick={periksaJawaban}
-          disabled={sedangMenilai}
-        >
-          {sedangMenilai
-            ? '⏳ Sedang Memeriksa Jawaban...'
-            : '✦ Periksa Jawaban'}
-        </button>
-      </div>
+              <h2>{soal.pertanyaan}</h2>
 
-      {hasil && (
-        <section className="rekap-card">
-          <span>YOUR LEARNING PROGRESS</span>
+              <div className="mandiri-opsi">
+                {soal.opsi.map((opsi, index) => {
+                  let kelas = ''
 
-          <h2>
-            {totalSkor}<small style={{ fontSize: '21px' }}>
-              /{totalMaksimal}
-            </small>
-          </h2>
+                  if (sudahDijawab && index === soal.jawaban) {
+                    kelas = 'benar'
+                  } else if (
+                    sudahDijawab &&
+                    index === pilihan[soal.id]
+                  ) {
+                    kelas = 'salah'
+                  }
+
+                  return (
+                    <button
+                      key={index}
+                      className={kelas}
+                      disabled={sudahDijawab}
+                      onClick={() => simpanPilihan(soal.id, index)}
+                    >
+                      {String.fromCharCode(65 + index)}. {opsi}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {sudahDijawab && (
+                <div className={`mandiri-feedback ${benar ? 'benar' : 'salah'}`}>
+                  <strong>
+                    {benar ? '✓ Jawaban benar!' : '✕ Jawaban belum tepat.'}
+                  </strong>
+
+                  <div>
+                    <b>Pembahasan:</b> {soal.pembahasan}
+                  </div>
+                </div>
+              )}
+            </article>
+          )
+        })
+      ) : (
+        <div className="mandiri-kosong">
+          Tidak ada soal untuk kombinasi kategori dan tingkat kesulitan ini.
+        </div>
+      )}
+
+      {jumlahTerjawab === daftarSoal.length && (
+        <section className="mandiri-hasil">
+          <span>YOUR PRACTICE RESULT</span>
+
+          <h2>{skor}/100</h2>
 
           <p>
-            Kamu telah menyelesaikan seluruh latihan literasi matematis.
-          </p>
-
-          <div className="rekap-progress">
-            <div style={{ width: `${persentase}%` }} />
-          </div>
-
-          <p style={{ marginTop: '12px', fontWeight: 700 }}>
-            {persentase}% dari total skor maksimal
+            Kamu telah menyelesaikan seluruh soal latihan mandiri.
+            <br />
+            Jawaban benar: {jumlahBenar} dari {daftarSoal.length} soal.
           </p>
         </section>
       )}
 
-      <div className="latihan-footer">
+      <div className="mandiri-actions">
+        <button
+          className="mandiri-reset"
+          onClick={ulangiLatihan}
+        >
+          ↻ Ulangi Seluruh Latihan
+        </button>
+      </div>
+
+      <div className="mandiri-footer">
         <Link to="/materi">
           ← Kembali ke Materi Pembelajaran
         </Link>
