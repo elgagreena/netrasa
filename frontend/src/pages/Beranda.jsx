@@ -1,10 +1,32 @@
+import { useState } from 'react'
+
 function Beranda() {
+  const [bruto, setBruto] = useState(550)
+  const [tara, setTara] = useState(50)
+
+  const netto = bruto - tara
+
+  const handleBrutoChange = (e) => {
+    const nilai = Number(e.target.value)
+    setBruto(nilai)
+
+    if (tara > nilai) {
+      setTara(nilai)
+    }
+  }
+
+  const resetSimulasi = () => {
+    setBruto(550)
+    setTara(50)
+  }
+
   return (
     <>
+      {/* HERO */}
       <section className="hero" id="beranda">
         <div className="hero-content">
           <div className="badge">
-            ✦ PLATFORM BELAJAR MATEMATIKA
+            PLATFORM BELAJAR MATEMATIKA
           </div>
 
           <h1>
@@ -26,8 +48,8 @@ function Beranda() {
               Mulai Belajar <span>→</span>
             </a>
 
-            <a href="#tentang" className="secondary-button">
-              Kenali NETRASA
+            <a href="#simulasi" className="secondary-button">
+              Coba Simulasi
             </a>
           </div>
 
@@ -39,39 +61,24 @@ function Beranda() {
         <div className="hero-visual">
           <div className="visual-card">
             <div className="visual-label">
-              KENALI KONSEPNYA
+              KONSEP NETRASA
             </div>
 
-            <div className="package-illustration">
-              <div className="package-top">📦</div>
-
-              <div className="package-body">
-                <span>NETTO</span>
-                <strong>500 g</strong>
-              </div>
-            </div>
-
-            <div className="weight-info">
-              <div>
-                <small>Bruto</small>
-                <strong>550 g</strong>
-              </div>
-
-              <div>
-                <small>Tara</small>
-                <strong>50 g</strong>
-              </div>
-
-              <div>
-                <small>Netto</small>
-                <strong>500 g</strong>
+            <div className="hero-konsep">
+              <div className="hero-konsep-icon">⚖️</div>
+              <h3>Bruto, Tara, dan Netto</h3>
+              <p>
+                Memahami berat keseluruhan,
+                berat kemasan, dan berat bersih.
+              </p>
+              <div className="hero-rumus">
+                Bruto = Netto + Tara
               </div>
             </div>
           </div>
 
           <div className="floating-note">
             <span>💡</span>
-
             <div>
               <strong>Belajar dari sekitar</strong>
               <small>
@@ -82,6 +89,115 @@ function Beranda() {
         </div>
       </section>
 
+      {/* SIMULASI INTERAKTIF */}
+      <section className="simulasi-section" id="simulasi">
+        <div className="section-heading">
+          <span className="eyebrow">
+            COBA DAN EKSPLORASI
+          </span>
+
+          <h2>Yuk, Coba Simulasinya!</h2>
+
+          <p>
+            Atur berat barang dan kemasannya untuk
+            mengetahui hasil netto secara langsung.
+          </p>
+        </div>
+
+        <div className="simulasi-card">
+          <div className="simulasi-visual">
+            <div className="simulasi-label">
+              ILUSTRASI BERAT BARANG
+            </div>
+
+            <div className="simulasi-box" key={`${bruto}-${tara}`}>
+              <div className="simulasi-box-top">
+                📦
+              </div>
+
+              <div className="simulasi-box-body">
+                <span>NETTO</span>
+                <strong>{netto} g</strong>
+              </div>
+            </div>
+
+            <div className="simulasi-scale">
+              <span>BERAT BRUTO</span>
+              <strong>{bruto} g</strong>
+            </div>
+          </div>
+
+          <div className="simulasi-controls">
+            <div className="simulasi-control">
+              <div className="simulasi-control-heading">
+                <label htmlFor="bruto">
+                  Berat Bruto
+                </label>
+                <strong>{bruto} g</strong>
+              </div>
+
+              <input
+                id="bruto"
+                type="range"
+                min="100"
+                max="1000"
+                step="10"
+                value={bruto}
+                onChange={handleBrutoChange}
+              />
+
+              <small>
+                Berat keseluruhan barang dan kemasan.
+              </small>
+            </div>
+
+            <div className="simulasi-control">
+              <div className="simulasi-control-heading">
+                <label htmlFor="tara">
+                  Berat Tara
+                </label>
+                <strong>{tara} g</strong>
+              </div>
+
+              <input
+                id="tara"
+                type="range"
+                min="0"
+                max={bruto}
+                step="10"
+                value={tara}
+                onChange={(e) => setTara(Number(e.target.value))}
+              />
+
+              <small>
+                Berat kemasan atau pembungkus barang.
+              </small>
+            </div>
+
+            <div className="simulasi-result">
+              <span>HASIL PERHITUNGAN NETTO</span>
+
+              <strong>{netto} gram</strong>
+
+              <p>
+                Netto = Bruto − Tara
+                <br />
+                {bruto} − {tara} = {netto} gram
+              </p>
+            </div>
+
+            <button
+              type="button"
+              className="simulasi-reset"
+              onClick={resetSimulasi}
+            >
+              ↻ Kembalikan Nilai Awal
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* TENTANG NETRASA */}
       <section className="intro" id="tentang">
         <div className="section-heading">
           <span className="eyebrow">

@@ -1508,3 +1508,236 @@ footer > small {
   }
 }
 
+/* =========================================
+   NETRASA - SIMULASI BRUTO TARA NETTO
+========================================= */
+
+.simulasi-section {
+  padding: 80px 8%;
+  background: #fff7fa;
+}
+
+.simulasi-section .section-heading {
+  margin-bottom: 40px;
+}
+
+.simulasi-card {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #f3dce6;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px rgba(120, 70, 90, 0.07);
+}
+
+.simulasi-visual {
+  min-height: 370px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff1f6;
+  border-radius: 20px;
+}
+
+.simulasi-label {
+  margin-bottom: 30px;
+  color: #a66c83;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.simulasi-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: kotakMasuk 0.4s ease;
+}
+
+.simulasi-box-top {
+  font-size: 65px;
+  animation: kotakGerak 2.5s ease-in-out infinite;
+}
+
+.simulasi-box-body {
+  min-width: 150px;
+  padding: 15px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f4c9da;
+  border: 2px solid #e5a9c1;
+  border-radius: 12px;
+  color: #684653;
+}
+
+.simulasi-box-body span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.simulasi-box-body strong {
+  margin-top: 5px;
+  font-size: 25px;
+}
+
+.simulasi-scale {
+  width: 180px;
+  margin-top: 20px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 2px solid #eac5d5;
+  border-radius: 12px;
+  color: #765465;
+}
+
+.simulasi-scale span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.simulasi-scale strong {
+  font-size: 22px;
+}
+
+.simulasi-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.simulasi-control {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.simulasi-control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.simulasi-control-heading label {
+  color: #59404b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.simulasi-control-heading strong {
+  color: #b45e83;
+  font-size: 17px;
+}
+
+.simulasi-control input {
+  width: 100%;
+  accent-color: #cc7d9e;
+  cursor: pointer;
+}
+
+.simulasi-control small {
+  color: #927d87;
+  font-size: 12px;
+}
+
+.simulasi-result {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff0f5;
+  border: 1px solid #f0d4e0;
+  border-radius: 16px;
+}
+
+.simulasi-result span {
+  color: #805d6d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.simulasi-result strong {
+  color: #b45e83;
+  font-size: 30px;
+}
+
+.simulasi-result p {
+  margin: 0;
+  color: #806b76;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.simulasi-reset {
+  align-self: flex-start;
+  padding: 11px 18px;
+  border: 1px solid #dca8bd;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #a45d7c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.simulasi-reset:hover {
+  background: #fff0f5;
+  transform: translateY(-2px);
+}
+
+@keyframes kotakGerak {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes kotakMasuk {
+  from {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .simulasi-section {
+    padding: 60px 5%;
+  }
+
+  .simulasi-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 30px;
+  }
+
+  .simulasi-visual {
+    min-height: 320px;
+  }
+
+  .simulasi-reset {
+    width: 100%;
+  }
+}
