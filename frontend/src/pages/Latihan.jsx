@@ -90,7 +90,7 @@ function Latihan() {
         const soal = daftarSoal[index]
 
         const response = await fetch(
-          '${import.meta.env.VITE_API_URL}/nilai',
+          `${import.meta.env.VITE_API_URL}/nilai`,
           {
             method: 'POST',
             headers: {
