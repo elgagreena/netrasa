@@ -29,10 +29,9 @@ jobs:
         working-directory: frontend
         run: |
           node -v
-          npm -v
           npm ci
           npm run build
-          node -v
+          npx cap add android
           npx cap sync android
 
       - name: Build APK
