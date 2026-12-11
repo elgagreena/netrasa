@@ -30,7 +30,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          npm exec --yes --package=@capacitor/cli -- cap sync android
+          npx cap sync android
 
       - name: Build APK
         working-directory: frontend/android
