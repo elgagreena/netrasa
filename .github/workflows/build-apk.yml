@@ -28,8 +28,11 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         run: |
+          node -v
+          npm -v
           npm ci
           npm run build
+          node -v
           npx cap sync android
 
       - name: Build APK
