@@ -51,6 +51,15 @@ function Beranda() {
             <a href="#simulasi" className="secondary-button">
               Coba Simulasi
             </a>
+
+            <a
+              href="https://github.com/elgagreena/netrasa/releases/download/v1.0.0/NETRASA.apk"
+              className="secondary-button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ↓ Download Aplikasi
+            </a>
           </div>
 
           <div className="hero-note">
