@@ -55,8 +55,7 @@ function Beranda() {
             <a
               href="https://github.com/elgagreena/netrasa/releases/download/v1.0.0/NETRASA.apk"
               className="secondary-button"
-              target="_blank"
-              rel="noopener noreferrer"
+              download="NETRASA.apk"
             >
               ↓ Download Aplikasi
             </a>
