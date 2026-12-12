@@ -71,3 +71,58 @@ p {
   background: #f8dce7;
   color: #493640;
 }
+/* TOMBOL BERANDA NETRASA */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.hero-actions .primary-button {
+  background: #c76d91;
+  color: #ffffff;
+  border: 1px solid #c76d91;
+}
+
+.hero-actions .simulation-button {
+  background: #fff0f5;
+  color: #b85d81;
+  border: 1px solid #f5d5e1;
+}
+
+.hero-actions .download-button {
+  background: #ffffff;
+  color: #b85d81;
+  border: 1px solid #dba0b7;
+}
+
+.hero-actions a:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+}
