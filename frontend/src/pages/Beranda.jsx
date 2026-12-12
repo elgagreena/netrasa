@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 
 function Beranda() {
   const [bruto, setBruto] = useState(550)
@@ -44,11 +44,27 @@ function Beranda() {
           </p>
 
           <div className="hero-actions">
-            <a href="/materi" className="primary-button">
-              Mulai Belajar <span>→</span>
+            <a
+              href="/materi"
+              className="primary-button"
+              style={{
+                background: '#c76d91',
+                color: '#ffffff',
+                border: '1px solid #c76d91'
+              }}
+            >
+              Mulai Belajar
             </a>
 
-            <a href="#simulasi" className="secondary-button">
+            <a
+              href="#simulasi"
+              className="secondary-button"
+              style={{
+                background: '#fff0f5',
+                color: '#b85d81',
+                border: '1px solid #f5d5e1'
+              }}
+            >
               Coba Simulasi
             </a>
 
@@ -57,13 +73,18 @@ function Beranda() {
               className="secondary-button"
               target="_blank"
               rel="noopener noreferrer"
+              style={{
+                background: '#ffffff',
+                color: '#b85d81',
+                border: '1px solid #dba0b7'
+              }}
             >
-              ↓ Download Aplikasi
+              Download Aplikasi
             </a>
           </div>
 
           <div className="hero-note">
-            <span>✓</span> Belajar bertahap dan interaktif
+            <span>âœ“</span> Belajar bertahap dan interaktif
           </div>
         </div>
 
@@ -74,7 +95,7 @@ function Beranda() {
             </div>
 
             <div className="hero-konsep">
-              <div className="hero-konsep-icon">⚖️</div>
+              <div className="hero-konsep-icon">Timbangan</div>
               <h3>Bruto, Tara, dan Netto</h3>
               <p>
                 Memahami berat keseluruhan,
@@ -87,7 +108,7 @@ function Beranda() {
           </div>
 
           <div className="floating-note">
-            <span>💡</span>
+            <span>Ide:</span>
             <div>
               <strong>Belajar dari sekitar</strong>
               <small>
@@ -119,9 +140,12 @@ function Beranda() {
               ILUSTRASI BERAT BARANG
             </div>
 
-            <div className="simulasi-box" key={`${bruto}-${tara}`}>
+            <div
+              className="simulasi-box"
+              key={bruto + '-' + tara}
+            >
               <div className="simulasi-box-top">
-                📦
+                Barang
               </div>
 
               <div className="simulasi-box-body">
@@ -189,9 +213,9 @@ function Beranda() {
               <strong>{netto} gram</strong>
 
               <p>
-                Netto = Bruto − Tara
+                Netto = Bruto - Tara
                 <br />
-                {bruto} − {tara} = {netto} gram
+                {bruto} - {tara} = {netto} gram
               </p>
             </div>
 
@@ -200,7 +224,7 @@ function Beranda() {
               className="simulasi-reset"
               onClick={resetSimulasi}
             >
-              ↻ Kembalikan Nilai Awal
+              Kembalikan Nilai Awal
             </button>
           </div>
         </div>
