@@ -15,8 +15,9 @@ app = FastAPI(title="NETRASA API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "https://netrasa-rokv.vercel.app",
+    "http://localhost:5173",
+    "https://netrasa.vercel.app",
+    "https://netrasa-rokv.vercel.app",
     ],
     allow_origin_regex=r"https://netrasa-rokv-[a-z0-9]+-netrasa\.vercel\.app",
     allow_credentials=True,
